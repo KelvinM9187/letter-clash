@@ -24,6 +24,8 @@ create table if not exists public.lc_games (
 
 alter table public.lc_games enable row level security;
 revoke all on table public.lc_games from anon, authenticated;
+-- Newer Supabase projects don't grant table access to service_role by default.
+grant select, insert, update, delete on table public.lc_games to service_role;
 
 create table if not exists public.lc_rooms_public (
   code        text primary key references public.lc_games (code) on delete cascade,
@@ -35,6 +37,7 @@ create table if not exists public.lc_rooms_public (
 alter table public.lc_rooms_public enable row level security;
 revoke all on table public.lc_rooms_public from anon, authenticated;
 grant select on table public.lc_rooms_public to anon, authenticated;
+grant select, insert, update, delete on table public.lc_rooms_public to service_role;
 
 drop policy if exists "Public room state is readable" on public.lc_rooms_public;
 create policy "Public room state is readable"
