@@ -14,10 +14,13 @@ export const TIMING = {
   heartbeatMs: 4000,
   /** No heartbeat for this long => shown as disconnected. */
   disconnectMs: 12000,
-  /** A disconnected player is removed from the lobby after this long. */
-  lobbyDropMs: 60000,
-  /** A disconnected player forfeits the match after this long. */
-  forfeitMs: 45000,
+  /**
+   * A disconnected player is removed from the lobby after this long. Generous
+   * because phones pause the page while the host is in WhatsApp sending the invite.
+   */
+  lobbyDropMs: 10 * 60 * 1000,
+  /** A disconnected player forfeits the match after this long (covers a quick app switch or call). */
+  forfeitMs: 60000,
   /** Window in which an earlier-received valid submission can still overturn a result (race tie-break). */
   tieWindowMs: 2000,
 } as const;
